@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwaejwc7qmst2"]
+
+[ext_resource type="Script" uid="uid://dnwb30ewbbecp" path="res://scripts/Player.gd" id="2_62i1b"]
+[ext_resource type="PackedScene" uid="uid://cvphfmhrq8pf1" path="res://scene/Bullet.tscn" id="2_y30ri"]
+[ext_resource type="Texture2D" uid="uid://bimcpdd8pu726" path="res://Ekran görüntüsü 2025-11-01 113456.png" id="3_y30ri"]
+[ext_resource type="AudioStream" uid="uid://b4furtfu1csc" path="res://assets/sounds/shoot.mp3" id="4_waelg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_waelg"]
+radius = 17.0
+height = 58.0
+
+[node name="Player" type="CharacterBody2D" groups=["players"]]
+collision_mask = 2
+script = ExtResource("2_62i1b")
+bullet_scene = ExtResource("2_y30ri")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4.6754)
+shape = SubResource("CapsuleShape2D_waelg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -5.337677)
+scale = Vector2(0.06660227, 0.06648953)
+texture = ExtResource("3_y30ri")
+
+[node name="Gun" type="Node2D" parent="."]
+
+[node name="Muzzle" type="Marker2D" parent="Gun"]
+position = Vector2(-17, 9)
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_waelg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(1, 0.99999994)

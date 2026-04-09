@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://djdehks6panux"]
+
+[ext_resource type="Texture2D" uid="uid://d1twhu63tm8pg" path="res://silah.png" id="1_157oy"]
+[ext_resource type="Script" uid="uid://ddrmvijkn6woi" path="res://scripts/WeaponPickup.gd" id="1_uhde6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhde6"]
+size = Vector2(44.5, 26)
+
+[node name="WeaponPickup" type="Area2D"]
+script = ExtResource("1_uhde6")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Silah" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.09099994, 0.08299991)
+texture = ExtResource("1_157oy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.25, 1)
+shape = SubResource("RectangleShape2D_uhde6")

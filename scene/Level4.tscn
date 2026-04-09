@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://y21m5udk45y0"]
+
+[ext_resource type="Texture2D" uid="uid://pblc6imemiwv" path="res://pixil-frame-0 (11).png" id="1_6vas4"]
+
+[node name="PixilFrame0(11)" type="Sprite2D"]
+position = Vector2(512, 390)
+texture = ExtResource("1_6vas4")

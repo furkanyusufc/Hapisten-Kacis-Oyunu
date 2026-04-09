@@ -1,0 +1,40 @@
+[gd_scene load_steps=4 format=3 uid="uid://dok7x5xbvc1dq"]
+
+[ext_resource type="Script" uid="uid://60nfiwft36kh" path="res://scripts/Guard.gd" id="1_x1kce"]
+[ext_resource type="Texture2D" uid="uid://crwelkib8wcag" path="res://icon.svg" id="2_weq8v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1kce"]
+radius = 100.0
+
+[node name="Guard" type="CharacterBody2D"]
+position = Vector2(57, -158)
+script = ExtResource("1_x1kce")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(39.748657, 156.2054)
+texture = ExtResource("2_weq8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Vision" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision"]
+position = Vector2(-98, 161)
+shape = SubResource("CircleShape2D_x1kce")
+
+[node name="Area2D" type="Area2D" parent="Vision"]
+
+[node name="RaycastOrigin" type="Node2D" parent="."]
+
+[node name="SearchTimer" type="Timer" parent="."]
+
+[node name="Waypoints" type="Node2D" parent="."]
+position = Vector2(146, -6)
+
+[node name="Point1" type="Node2D" parent="Waypoints"]
+position = Vector2(537, 909)
+
+[node name="Muzzle" type="Node2D" parent="."]
+position = Vector2(-23, 165)
+
+[node name="FireTimer" type="Timer" parent="."]

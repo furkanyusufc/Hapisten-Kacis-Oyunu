@@ -1,0 +1,167 @@
+[gd_scene load_steps=11 format=3 uid="uid://be02hep3kuq6o"]
+
+[ext_resource type="Texture2D" uid="uid://b010ja2tkcy5c" path="res://pixil-frame-0 (18).png" id="1_kqh33"]
+[ext_resource type="Script" uid="uid://bkxvec18ihhip" path="res://scripts/player2-animation.gd" id="1_quh8i"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kqh33"]
+radius = 18.0
+height = 52.0
+
+[sub_resource type="Animation" id="Animation_3dnm3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.31288344, 0.31906614)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7.5000014, -1.7499992)]
+}
+
+[sub_resource type="Animation" id="Animation_0p8j8"]
+resource_name = "fall"
+length = 0.1
+
+[sub_resource type="Animation" id="Animation_quh8i"]
+resource_name = "idle"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.100743175, 0.19833814),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.31288344, 0.31906614), Vector2(0.31288344, 0.31906614), Vector2(0.31288344, 0.32782108)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.100743175, 0.20148635),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(7.5000014, -1.7499992), Vector2(7.5000014, -1.7499992), Vector2(7.5000014, -1.7499992)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimationPlayer:playback_auto_capture_duration")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.6]
+}
+
+[sub_resource type="Animation" id="Animation_lfedm"]
+resource_name = "jump"
+length = 0.1
+
+[sub_resource type="Animation" id="Animation_aix62"]
+resource_name = "run"
+length = 0.24
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 2]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k5yee"]
+_data = {
+&"RESET": SubResource("Animation_3dnm3"),
+&"fall": SubResource("Animation_0p8j8"),
+&"idle": SubResource("Animation_quh8i"),
+&"jump": SubResource("Animation_lfedm"),
+&"run": SubResource("Animation_aix62")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_quh8i"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"idle_1",
+"speed": 5.0
+}]
+
+[node name="Player2" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_quh8i")
+max_hp = null
+speed = null
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(7.5000014, -1.7499992)
+scale = Vector2(0.31288344, 0.31906614)
+texture = ExtResource("1_kqh33")
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.9073486e-06, -1.0000114)
+shape = SubResource("CapsuleShape2D_kqh33")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_k5yee")
+}
+autoplay = "idle"
+playback_auto_capture_duration = 0.6
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_quh8i")
+animation = &"idle"
+
+[node name="Gun" type="Node2D" parent="."]
+
+[node name="Muzzle" type="Marker2D" parent="Gun"]
+position = Vector2(13, 12)

@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://dok7x5xbvc1dq"]
+
+[ext_resource type="Script" uid="uid://60nfiwft36kh" path="res://scripts/Guard.gd" id="1_x1kce"]
+[ext_resource type="PackedScene" uid="uid://cvphfmhrq8pf1" path="res://scene/Bullet.tscn" id="2_2he53"]
+[ext_resource type="Texture2D" uid="uid://bwi7dei0w4vos" path="res://gardiyan.png" id="3_weq8v"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_weq8v"]
+radius = 26.0
+height = 84.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1kce"]
+radius = 155.0516
+
+[node name="Guard" type="CharacterBody2D"]
+position = Vector2(57, -158)
+collision_layer = 2
+script = ExtResource("1_x1kce")
+bullet_scene = ExtResource("2_2he53")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3.000001, 141)
+scale = Vector2(0.13715135, 0.1636524)
+texture = ExtResource("3_weq8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 141)
+shape = SubResource("CapsuleShape2D_weq8v")
+
+[node name="Vision" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vision"]
+position = Vector2(6, 151)
+shape = SubResource("CircleShape2D_x1kce")
+
+[node name="Area2D" type="Area2D" parent="Vision"]
+
+[node name="RaycastOrigin" type="Node2D" parent="."]
+
+[node name="SearchTimer" type="Timer" parent="."]
+
+[node name="Waypoints" type="Node2D" parent="."]
+position = Vector2(146, -6)
+
+[node name="Point1" type="Node2D" parent="Waypoints"]
+position = Vector2(537, 909)
+
+[node name="Muzzle" type="Node2D" parent="."]
+position = Vector2(-23, 159)
+
+[node name="FireTimer" type="Timer" parent="."]

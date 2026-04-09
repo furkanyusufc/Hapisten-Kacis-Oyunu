@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8vivm8t3lkwr"]
+
+[ext_resource type="Texture2D" uid="uid://e6d6eg6qg3k7" path="res://level22.png" id="1_qhexg"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+
+[node name="Level22" type="Sprite2D" parent="."]
+position = Vector2(932.99994, 470)
+scale = Vector2(0.18997145, 0.16637075)
+texture = ExtResource("1_qhexg")
